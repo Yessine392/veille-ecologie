@@ -25,5 +25,5 @@ Sans ces secrets, le robot tourne et affiche son rapport dans l'onglet Actions, 
 
 Onglet Actions > Veille > Run workflow, en laissant « Essai » coché. Sur un ordinateur : `python -m veille --essai` et `python -m unittest`.
 
-La mémoire du robot (7 jours de contenus) est dans la branche `etat`, réécrite à chaque passage.
+La mémoire du robot (7 jours de contenus) est gardée dans le cache de GitHub Actions, hors du code.
 LinkedIn et X ne sont pas surveillés.

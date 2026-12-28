@@ -1,4 +1,4 @@
-# Réglages choisis par Yessine.
+# Réglages du robot.
 [alerte]
 comptes_min = 3          # au moins 3 comptes...
 medias_min = 5           # ...ou 5 médias en 24 h
