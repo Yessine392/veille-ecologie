@@ -1,0 +1,104 @@
+# Comptes surveillés. Pour en ajouter un, copie un bloc [[compte]].
+# Une personne = un seul bloc, même si elle a plusieurs réseaux : elle compte pour une voix.
+# youtube : adresse courte (@nom) ; bluesky et instagram : identifiant sans @.
+# Laisse un réseau absent quand tu ne connais pas l'identifiant.
+
+[[compte]]
+nom = "Bon Pote (Thomas Wagner)"
+categorie = "influenceur"
+bluesky = "bonpote.com"
+instagram = "bonpote"
+flux = "https://bonpote.com/feed/"
+
+[[compte]]
+nom = "Gabriel Malek (Alter Kapitae)"
+categorie = "influenceur"
+bluesky = "gabrielmalek.bsky.social"
+instagram = "malekgab"
+
+[[compte]]
+# Il publie surtout sur LinkedIn, que le robot ne lit pas.
+nom = "Jean-Marc Jancovici"
+categorie = "influenceur"
+
+[[compte]]
+nom = "Rodolphe Meyer (Le Réveilleur)"
+categorie = "influenceur"
+youtube = "@lereveilleur"
+bluesky = "lereveilleur.eurosky.social"
+
+[[compte]]
+nom = "Camille Étienne"
+categorie = "influenceur"
+instagram = "camilleetienne_"
+
+[[compte]]
+nom = "Féris Barkat (Banlieues Climat)"
+categorie = "influenceur"
+instagram = "ferisbarkat"
+
+[[compte]]
+nom = "Paloma Moritz"
+categorie = "influenceur"
+instagram = "paloma.moritz"
+
+[[compte]]
+nom = "Johan Reboul (Le Jeune Engagé)"
+categorie = "influenceur"
+youtube = "@lejeuneengage"
+instagram = "lejeuneengage"
+
+[[compte]]
+nom = "Lou Welgryn"
+categorie = "influenceur"
+bluesky = "louwelgryn.bsky.social"
+
+[[compte]]
+nom = "Vincent Verzat (Partager c'est Sympa)"
+categorie = "influenceur"
+youtube = "@PartagerCestSympa"
+instagram = "partager_cest_sympa"
+
+[[compte]]
+nom = "Vinz Kanté (LIMIT)"
+categorie = "influenceur"
+youtube = "@LIMITMEDIA"
+instagram = "vinz.kante"
+
+[[compte]]
+nom = "Hugo Clément (Vakita)"
+categorie = "influenceur"
+youtube = "@VakitaMedia"
+instagram = "hugoclementk"
+
+[[compte]]
+nom = "Pierre Rigaux"
+categorie = "influenceur"
+bluesky = "pierrerigaux.bsky.social"
+instagram = "pierrerigaux"
+
+[[compte]]
+nom = "Marie Wild"
+categorie = "influenceur"
+instagram = "mariewild"
+
+[[compte]]
+nom = "Max Bird"
+categorie = "influenceur"
+youtube = "@maxbird"
+
+[[compte]]
+nom = "Ecotalk (Thomas Martin et Noémie Jolly)"
+categorie = "influenceur"
+youtube = "@ecotalkfr"
+instagram = "_ecotalk_"
+
+[[compte]]
+nom = "Florian Fiquet (Flo Climatrek)"
+categorie = "influenceur"
+instagram = "flo_climatrek"
+
+[[compte]]
+nom = "Osons Causer"
+categorie = "influenceur"
+youtube = "@Osonscauser"

@@ -1,0 +1,13 @@
+# Pour rester dans l'écologie quand un sujet sort des trois thèmes.
+ecologie = ["climat", "ecolog", "environnement", "biodivers", "pollu", "pesticide", "pfas", "canicule", "inondation", "secheresse", "energie", "nucleaire", "eolien", "solaire", "carbone", "petrole", "rechauffement", "foret", "chasse", "loup", "ocean", "peche", "agricol", "bio ", "cadmium", "glyphosate", "duplomb", "eau potable", "dechet", "plastique", "crue", "incendie", "espece", "giec", "cop3"]
+
+# Faits divers et résultats sportifs, à ignorer.
+exclure = ["faits divers", "accident mortel", "collision", "blesse grave", "ligue 1", "horoscope", "programme tv", "bourse :", "resultats du loto", "mort dans un accident"]
+
+nationaux = ["le monde", "le figaro", "liberation", "les echos", "la tribune", "l'humanite", "la croix", "franceinfo", "france info", "tf1 info", "bfmtv", "bfm", "bfm business", "cnews", "20 minutes", "le parisien", "ouest-france", "l'express", "le point", "le nouvel obs", "marianne", "mediapart", "reporterre", "vert", "novethic", "actu-environnement", "france inter", "rtl", "europe 1", "rmc", "huffpost", "le huffpost", "hugodecrypte", "public senat", "lcp", "la gazette des communes", "banque des territoires", "localtis", "le moniteur", "batiactu", "capital", "challenges", "l'usine nouvelle", "blast", "basta!", "politis", "alternatives economiques", "france 24", "tv5monde", "geo", "sudouest.fr", "sud ouest"]
+
+# Mots qui rattachent un sujet à un thème (sans accents, début de mot suffisant).
+[themes]
+"mobilités" = ["transport", "sncf", "ter ", "tgv", "train", "ferroviaire", "gare", "metro", "tramway", "bus ", "velo", "cyclable", "cycliste", "pieton", "zfe", "zones a faibles emissions", "autoroute", "a69", "a13 ", "covoiturage", "voiture", "automobil", "peage", "carburant", "aeroport", "avion", "mobilite", "ratp", "malus auto"]
+"aménagement" = ["amenagement", "artificialisation", "zan ", "data center", "datacenter", "zone commerciale", "terres agricoles", "ruralite", "trait de cote", "zone inondable", "zones inondables", "desert medical", "services publics", "megabassine", "entrepot", "infrastructure", "foncier", "littoral", "loi montagne"]
+"urbanisme" = ["urbanis", "logement", "immobilier", "plui", "plu ", "etalement urbain", "ilot de chaleur", "ilots de chaleur", "friche", "dpe", "passoire", "renovation energetique", "hlm", "loyer", "construction", "permis de construire", "quartier", "vegetalis", "mal-logement"]

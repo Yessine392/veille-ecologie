@@ -1,0 +1,23 @@
+# Réglages choisis par Yessine.
+[alerte]
+comptes_min = 3          # au moins 3 comptes...
+medias_min = 5           # ...ou 5 médias en 24 h
+medias_nationaux_min = 2 # sujets d'ampleur nationale seulement
+par_jour_max = 2
+heure_debut = 8
+heure_fin = 20
+heure_bilan = 19         # ligne du soir si aucune alerte
+# Sujet d'écologie très fort hors des trois thèmes
+hors_theme_comptes_min = 5
+hors_theme_medias_min = 10
+
+[detection]
+similarite = 0.34        # plus haut = regroupements plus stricts
+croissance_min = 1.5     # activité des dernières 24 h face aux 24 h d'avant
+actif_heures = 6         # il faut du neuf dans les 6 dernières heures
+memoire_jours = 7
+silence_jours = 5        # ne pas ré-alerter sur le même sujet
+
+[calendrier]
+horizon_jours = 92
+rappel_jours = 21

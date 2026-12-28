@@ -1,0 +1,116 @@
+# Dates à forte reprise possible. potentiel : 1 (faible) à 3 (fort).
+# date = jour du début. certain = false quand la date est estimée ou visée.
+[[date]]
+jour = 2027-01-05
+titre = "Reprise des séances au Parlement"
+themes = ["urbanisme", "mobilités"]
+potentiel = 1
+source = "https://nosparlementaires.fr/actualites/calendrier-parlementaire-2026-2027-dates-sessions-vacances"
+[[date]]
+jour = 2027-01-13
+titre = "Loi logement : retour au Sénat"
+themes = ["urbanisme"]
+potentiel = 3
+certain = false
+source = "https://blog-investissement-immobilier.lybox.fr/loi-logement-nouvelle-lecture-assemblee-16-decembre-2026/"
+[[date]]
+jour = 2027-01-29
+titre = "Présidentielle : ouverture des parrainages (fin janvier)"
+themes = ["mobilités", "aménagement", "urbanisme"]
+potentiel = 2
+certain = false
+source = "https://www.info.gouv.fr/actualite/presidentielle-2027-les-dates-officielles"
+[[date]]
+jour = 2027-02-02
+titre = "Rapport annuel sur le mal-logement (habituellement début février)"
+themes = ["urbanisme"]
+potentiel = 3
+certain = false
+source = "https://www.fondationpourlelogement.fr/"
+[[date]]
+jour = 2027-02-04
+titre = "Journées des mobilités du quotidien, Bordeaux (4 et 5 février)"
+themes = ["mobilités"]
+potentiel = 1
+source = "https://reseau-velo-marche.org/agenda/"
+[[date]]
+jour = 2027-02-27
+titre = "Salon de l'agriculture, Paris (27 février au 7 mars)"
+themes = ["aménagement"]
+potentiel = 3
+source = "https://www.salon-agriculture.com/"
+[[date]]
+jour = 2027-03-22
+titre = "Journée mondiale de l'eau"
+themes = ["aménagement"]
+potentiel = 2
+[[date]]
+jour = 2027-03-27
+titre = "Earth Hour"
+themes = ["urbanisme"]
+potentiel = 1
+source = "https://days.to/when-is/earth-hour/2027"
+[[date]]
+jour = 2027-03-31
+titre = "Fin de la trêve hivernale des expulsions"
+themes = ["urbanisme"]
+potentiel = 3
+[[date]]
+jour = 2027-04-11
+titre = "Présidentielle : premier tour"
+themes = ["mobilités", "aménagement", "urbanisme"]
+potentiel = 3
+source = "https://www.info.gouv.fr/actualite/presidentielle-2027-les-dates-officielles"
+[[date]]
+jour = 2027-04-22
+titre = "Jour de la Terre"
+themes = ["aménagement"]
+potentiel = 2
+[[date]]
+jour = 2027-04-25
+titre = "Présidentielle : second tour"
+themes = ["mobilités", "aménagement", "urbanisme"]
+potentiel = 3
+source = "https://www.info.gouv.fr/actualite/presidentielle-2027-les-dates-officielles"
+[[date]]
+jour = 2027-05-01
+titre = "Mai à vélo (tout le mois)"
+themes = ["mobilités"]
+potentiel = 2
+source = "https://maiavelo.fr/"
+[[date]]
+jour = 2027-05-22
+titre = "Journée mondiale de la biodiversité"
+themes = ["aménagement"]
+potentiel = 2
+[[date]]
+jour = 2027-06-03
+titre = "Journée mondiale du vélo"
+themes = ["mobilités"]
+potentiel = 2
+[[date]]
+jour = 2027-06-05
+titre = "Journée mondiale de l'environnement"
+themes = ["aménagement"]
+potentiel = 2
+[[date]]
+jour = 2027-07-01
+titre = "Départs en vacances et premières canicules"
+themes = ["mobilités", "urbanisme"]
+potentiel = 2
+certain = false
+[[date]]
+jour = 2027-09-16
+titre = "Semaine européenne de la mobilité (16 au 22 septembre)"
+themes = ["mobilités"]
+potentiel = 3
+[[date]]
+jour = 2027-10-04
+titre = "Journée mondiale de l'habitat"
+themes = ["urbanisme"]
+potentiel = 1
+[[date]]
+jour = 2027-11-01
+titre = "Début de la trêve hivernale"
+themes = ["urbanisme"]
+potentiel = 2

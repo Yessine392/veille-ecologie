@@ -1,0 +1,42 @@
+name: Veille
+on:
+  schedule:
+    - cron: "17 6-19 * * *" # 8 h à 20 h à Paris, été comme hiver
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : tout afficher sans rien envoyer"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: veille
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reprendre la mémoire
+        run: |
+          mkdir -p etat
+          if git fetch --depth 1 origin etat; then git show FETCH_HEAD:etat.json > etat/etat.json; fi
+      - name: Collecter et détecter
+        env:
+          IG_ID: ${{ secrets.IG_ID }}
+          IG_JETON: ${{ secrets.IG_JETON }}
+          CLAUDE_URL: ${{ secrets.CLAUDE_URL }}
+          CLAUDE_JETON: ${{ secrets.CLAUDE_JETON }}
+        run: python -m veille ${{ inputs.essai && '--essai' || '' }}
+      - name: Garder la mémoire
+        run: |
+          cd etat
+          git init -q -b etat
+          git add etat.json
+          git -c user.name=veille -c user.email=veille@users.noreply.github.com commit -qm "Mémoire du robot"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" \
+            push -qf "https://github.com/${{ github.repository }}.git" etat
