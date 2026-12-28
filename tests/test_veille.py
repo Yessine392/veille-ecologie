@@ -51,6 +51,15 @@ class Detection(unittest.TestCase):
     def test_une_personne_compte_une_fois(self):
         self.assertEqual(alertes(FOND + [el("Compte 1", t, i, "compte") for i, t in enumerate(TITRES)]), [])
 
+    def test_mot_du_theme_repris_soudain(self):
+        titres = ["DPE : votre chauffage électrique avantagé", "Ce que le nouveau DPE change pour les locataires",
+                  "Propriétaires, le DPE évolue en janvier", "Réforme du DPE, des passoires sorties du classement",
+                  "Pourquoi le calcul du DPE fait débat"]
+        ancien = [el("Le Monde", "Un vieux titre sur les coquelicots", 24 * 6)]
+        self.assertEqual(len(alertes(FOND + ancien + [el(m, t, 2) for m, t in zip(MEDIAS, titres)])), 1)
+        habituel = [el(f"J{j}{i}", f"{t} {j}", 24 * j + 2) for j in range(1, 7) for i, t in enumerate(titres)]
+        self.assertEqual(alertes(FOND + habituel + [el(m, t, 2) for m, t in zip(MEDIAS, titres)]), [])
+
     def test_sujet_retombe(self):
         self.assertEqual(alertes(FOND + [el(m, t, 12) for m, t in zip(MEDIAS, TITRES)]), [])
 

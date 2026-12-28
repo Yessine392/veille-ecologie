@@ -12,7 +12,7 @@ hors_theme_comptes_min = 5
 hors_theme_medias_min = 10
 
 [detection]
-similarite = 0.34        # plus haut = regroupements plus stricts
+similarite = 0.30        # plus haut = regroupements plus stricts
 croissance_min = 1.5     # activité des dernières 24 h face aux 24 h d'avant
 actif_heures = 6         # il faut du neuf dans les 6 dernières heures
 memoire_jours = 7

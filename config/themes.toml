@@ -1,8 +1,11 @@
 # Pour rester dans l'écologie quand un sujet sort des trois thèmes.
 ecologie = ["climat", "ecolog", "environnement", "biodivers", "pollu", "pesticide", "pfas", "canicule", "inondation", "secheresse", "energie", "nucleaire", "eolien", "solaire", "carbone", "petrole", "rechauffement", "foret", "chasse", "loup", "ocean", "peche", "agricol", "bio ", "cadmium", "glyphosate", "duplomb", "eau potable", "dechet", "plastique", "crue", "incendie", "espece", "giec", "cop3"]
 
-# Faits divers et résultats sportifs, à ignorer.
-exclure = ["faits divers", "accident mortel", "collision", "blesse grave", "ligue 1", "horoscope", "programme tv", "bourse :", "resultats du loto", "mort dans un accident"]
+# Faits divers, info trafic, sport et promotions, à ignorer.
+exclure = ["faits divers", "accident", "collision", "blesse", "carambolage", "percute", "heurte par", "heurtee par", "fonce sur", "bouchons", "embouteillage", "perturbations", "info trafic", "ligue 1", "horoscope", "programme tv", "loto", "black friday", "promo", "quiz"]
+
+# Sites étrangers ou sans intérêt que Google Actualités remonte (début du nom).
+medias_exclus = ["vietnam", "laodong", "head topics", "hassan kohen", "horticulture-abadie", "https", "cesoirtv", "bamada", "facebook", "tunisie", "alwihda", "le mauricien", "le devoir", "radio-canada", "noticias", "karlobag", "deeparrival", "autohled", "www horizons", "visas", "dhnet", "rtbf", "actu cameroun", "stephane larue"]
 
 nationaux = ["le monde", "le figaro", "liberation", "les echos", "la tribune", "l'humanite", "la croix", "franceinfo", "france info", "tf1 info", "bfmtv", "bfm", "bfm business", "cnews", "20 minutes", "le parisien", "ouest-france", "l'express", "le point", "le nouvel obs", "marianne", "mediapart", "reporterre", "vert", "novethic", "actu-environnement", "france inter", "rtl", "europe 1", "rmc", "huffpost", "le huffpost", "hugodecrypte", "public senat", "lcp", "la gazette des communes", "banque des territoires", "localtis", "le moniteur", "batiactu", "capital", "challenges", "l'usine nouvelle", "blast", "basta!", "politis", "alternatives economiques", "france 24", "tv5monde", "geo", "sudouest.fr", "sud ouest"]
 

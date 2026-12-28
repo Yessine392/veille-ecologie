@@ -43,7 +43,7 @@ def theme_de(titres, themes):
         eco += bool(contient(t, themes["ecologie"]))
     if votes:
         nom, n = votes.most_common(1)[0]
-        if n * 2 >= len(titres):
+        if n * 2 > len(titres):
             return nom
     return "écologie" if eco * 2 >= len(titres) else None
 
@@ -92,31 +92,43 @@ def regrouper(elements, vects, seuil):
     return groupes
 
 
-def sujets_par_terme(elements, vects, debut, comptes_min):
-    """Les posts sont rédigés librement : on cherche aussi un mot rare partagé par plusieurs comptes."""
-    recents, anciens = defaultdict(set), Counter()
-    for i, e in enumerate(elements):
-        for m in vects[i]:
-            if e["date"] >= debut:
-                recents[m].add(i)
-            else:
-                anciens[m] += 1
+def sujets_par_terme(elements, vects, debut, reglages, themes):
+    """Un même sujet s'écrit de mille façons. On cherche donc aussi un mot rare repris soudain
+    par plusieurs comptes, ou un mot des thèmes (« DPE », « A69 ») repris soudain par la presse."""
+    a = reglages["alerte"]
+    des_themes = {t.strip() for termes in themes["themes"].values() for t in termes}
+    par_mot = defaultdict(list)
+    for i, v in enumerate(vects):
+        for m in v:
+            par_mot[m].append(i)
+    jours = (debut - min(e["date"] for e in elements)) / 86400
     plafond = max(12, len(elements) * 0.03)
     sortie = []
-    for m, idx in recents.items():
-        comptes = {elements[i]["qui"] for i in idx if elements[i]["genre"] == "compte"}
-        if len(comptes) >= comptes_min and len(idx) <= plafond and len(m) > 4 and len(idx) > anciens[m] / 2:
+    for m, idx in par_mot.items():
+        if len(m) <= 4 and m not in des_themes:
+            continue
+        recents = [i for i in idx if elements[i]["date"] >= debut]
+        moyenne = (len(idx) - len(recents)) / max(jours, 1)
+        if len(recents) > plafond or len(recents) < 2 * moyenne:
+            continue
+        qui = {g: {elements[i]["qui"] for i in recents if elements[i]["genre"] == g} for g in ("compte", "media")}
+        par_comptes = len(qui["compte"]) >= a["comptes_min"]
+        # La presse a besoin de quelques jours de recul pour distinguer un pic du bruit habituel.
+        par_presse = m in des_themes and jours >= 3 and len(qui["media"]) >= a["medias_min"]
+        if par_comptes or par_presse:
             somme = Counter()
-            for i in idx:
+            for i in recents:
                 somme.update(vects[i])
-            sortie.append({"membres": sorted(idx), "centre": normer(dict(somme.most_common(25))), "terme": m})
+            sortie.append({"membres": [i for i in idx if elements[i]["date"] >= debut - 86400],
+                           "centre": normer(dict(somme.most_common(25)))})
     return sortie
 
 
 def analyser(elements, maintenant, reglages, themes, alertes_passees=()):
     a, d = reglages["alerte"], reglages["detection"]
     elements = [e for e in elements if e["date"] <= maintenant + 3600
-                and not contient(e["titre"], themes["exclure"])]
+                and not contient(e["titre"], themes["exclure"])
+                and not (e["genre"] == "media" and contient(e["qui"], themes["medias_exclus"]))]
     if not elements:
         return []
     debut = maintenant - 86400
@@ -126,7 +138,7 @@ def analyser(elements, maintenant, reglages, themes, alertes_passees=()):
     groupes = regrouper([elements[i] for i in idx], [vects[i] for i in idx], d["similarite"])
     for g in groupes:
         g["membres"] = [idx[k] for k in g["membres"]]
-    groupes += sujets_par_terme(elements, vects, debut, a["comptes_min"])
+    groupes += sujets_par_terme(elements, vects, debut, reglages, themes)
 
     sujets = []
     for g in groupes:
