@@ -27,8 +27,8 @@ TITRES = ["Le Sénat supprime les zones à faibles émissions", "Zones à faible
           "Zones à faibles émissions supprimées par le Sénat"]
 
 
-def alertes(elements, passees=()):
-    return [s for s in detection.analyser(elements, MAINTENANT, R, T, passees) if s["alerte"]]
+def alertes(elements, passees=(), recul=0):
+    return [s for s in detection.analyser(elements, MAINTENANT, R, T, passees, recul) if s["alerte"]]
 
 
 class Detection(unittest.TestCase):
@@ -56,9 +56,11 @@ class Detection(unittest.TestCase):
                   "Propriétaires, le DPE évolue en janvier", "Réforme du DPE, des passoires sorties du classement",
                   "Pourquoi le calcul du DPE fait débat"]
         ancien = [el("Le Monde", "Un vieux titre sur les coquelicots", 24 * 6)]
-        self.assertEqual(len(alertes(FOND + ancien + [el(m, t, 2) for m, t in zip(MEDIAS, titres)])), 1)
+        pic = FOND + ancien + [el(m, t, 2) for m, t in zip(MEDIAS, titres)]
+        self.assertEqual(len(alertes(pic, recul=6)), 1)
+        self.assertEqual(alertes(pic, recul=1), [])
         habituel = [el(f"J{j}{i}", f"{t} {j}", 24 * j + 2) for j in range(1, 7) for i, t in enumerate(titres)]
-        self.assertEqual(alertes(FOND + habituel + [el(m, t, 2) for m, t in zip(MEDIAS, titres)]), [])
+        self.assertEqual(alertes(FOND + habituel + [el(m, t, 2) for m, t in zip(MEDIAS, titres)], recul=6), [])
 
     def test_sujet_retombe(self):
         self.assertEqual(alertes(FOND + [el(m, t, 12) for m, t in zip(MEDIAS, TITRES)]), [])

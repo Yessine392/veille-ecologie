@@ -79,7 +79,7 @@ def main():
     essai = "--essai" in sys.argv  # montre tout, n'envoie rien, ne garde pas les alertes
     reglages, themes = config("reglages"), config("themes")
     comptes, dates = config("comptes")["compte"], config("calendrier")["date"]
-    etat = {"elements": [], "alertes": [], "rappels": [], "youtube": {}}
+    etat = {"elements": [], "alertes": [], "rappels": [], "youtube": {}, "debut": time.time()}
     if ETAT.exists():
         etat.update(json.loads(ETAT.read_text("utf-8")))
     maintenant = time.time()
@@ -92,7 +92,8 @@ def main():
     for e in neufs:
         connus.setdefault(e["id"], e)
     etat["elements"] = [e for e in connus.values() if e["date"] >= limite]
-    sujets = detection.analyser(etat["elements"], maintenant, reglages, themes, etat["alertes"])
+    sujets = detection.analyser(etat["elements"], maintenant, reglages, themes, etat["alertes"],
+                                 recul=(maintenant - etat["debut"]) / 86400)
 
     rapport = [f"# Veille du {ici:%d/%m/%Y à %H:%M}", "",
                f"{len(neufs)} contenus lus, {len(etat['elements'])} en mémoire.", "", "## Sources en erreur", ""]

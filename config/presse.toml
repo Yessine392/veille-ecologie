@@ -4,9 +4,7 @@
 [[flux]]
 nom = "Vert"
 url = "https://vert.eco/feed"
-[[flux]]
-nom = "Reporterre"
-url = "https://reporterre.net/spip.php?page=backend-simple"
+# Reporterre refuse les robots de GitHub : il est suivi par Bluesky et Google Actualités.
 [[flux]]
 nom = "Le Monde"
 url = "https://www.lemonde.fr/planete/rss_full.xml"
@@ -25,7 +23,7 @@ theme = "aménagement"
 mots = '"aménagement du territoire" OR artificialisation OR "projet autoroutier" OR "data center" OR "zone commerciale"'
 [[recherche]]
 theme = "aménagement"
-mots = '"services publics" ruralité OR "trait de côte" OR "zones inondables" OR "terres agricoles"'
+mots = 'ruralité OR "désert médical" OR "trait de côte" OR "zone inondable" OR "terres agricoles"'
 [[recherche]]
 theme = "urbanisme"
 mots = 'urbanisme OR PLUi OR "étalement urbain" OR "îlot de chaleur" OR "friche"'

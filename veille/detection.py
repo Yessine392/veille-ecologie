@@ -92,7 +92,7 @@ def regrouper(elements, vects, seuil):
     return groupes
 
 
-def sujets_par_terme(elements, vects, debut, reglages, themes):
+def sujets_par_terme(elements, vects, debut, reglages, themes, recul):
     """Un même sujet s'écrit de mille façons. On cherche donc aussi un mot rare repris soudain
     par plusieurs comptes, ou un mot des thèmes (« DPE », « A69 ») repris soudain par la presse."""
     a = reglages["alerte"]
@@ -114,7 +114,7 @@ def sujets_par_terme(elements, vects, debut, reglages, themes):
         qui = {g: {elements[i]["qui"] for i in recents if elements[i]["genre"] == g} for g in ("compte", "media")}
         par_comptes = len(qui["compte"]) >= a["comptes_min"]
         # La presse a besoin de quelques jours de recul pour distinguer un pic du bruit habituel.
-        par_presse = m in des_themes and jours >= 3 and len(qui["media"]) >= a["medias_min"]
+        par_presse = m in des_themes and recul >= 3 and len(qui["media"]) >= a["medias_min"]
         if par_comptes or par_presse:
             somme = Counter()
             for i in recents:
@@ -124,7 +124,8 @@ def sujets_par_terme(elements, vects, debut, reglages, themes):
     return sortie
 
 
-def analyser(elements, maintenant, reglages, themes, alertes_passees=()):
+def analyser(elements, maintenant, reglages, themes, alertes_passees=(), recul=0):
+    """recul : nombre de jours depuis le premier passage du robot."""
     a, d = reglages["alerte"], reglages["detection"]
     elements = [e for e in elements if e["date"] <= maintenant + 3600
                 and not contient(e["titre"], themes["exclure"])
@@ -138,7 +139,7 @@ def analyser(elements, maintenant, reglages, themes, alertes_passees=()):
     groupes = regrouper([elements[i] for i in idx], [vects[i] for i in idx], d["similarite"])
     for g in groupes:
         g["membres"] = [idx[k] for k in g["membres"]]
-    groupes += sujets_par_terme(elements, vects, debut, reglages, themes)
+    groupes += sujets_par_terme(elements, vects, debut, reglages, themes, recul)
 
     sujets = []
     for g in groupes:
