@@ -119,6 +119,8 @@ def google_actualites(recherche):
 
 def youtube(compte, cache):
     adresse = compte["youtube"]
+    if adresse.startswith("UC"):
+        cache[adresse] = adresse
     if adresse not in cache:
         page = telecharger("https://www.youtube.com/" + urllib.parse.quote(adresse, safe="@")).decode("utf-8", "replace")
         m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', page) \

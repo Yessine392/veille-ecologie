@@ -38,3 +38,11 @@ mots = '"changement climatique" OR écologie OR biodiversité OR "transition éc
 [[recherche]]
 theme = "écologie"
 mots = 'pollution OR pesticides OR canicule OR inondations OR sécheresse OR PFAS'
+
+# Personnes et associations sans réseau lisible gratuitement
+[[recherche]]
+theme = "personnes"
+mots = '"Fédération des usagers de la bicyclette" OR "Christine Leconte" OR "Pierre Meurin" OR "Jean-Baptiste Blanc" OR "David Lisnard" OR Jancovici'
+[[recherche]]
+theme = "personnes"
+mots = '"Philippe Tabarot" OR "Vincent Jeanbrun" OR "Françoise Gatel" OR "Monique Barbut" OR "Déroute des Routes"'
