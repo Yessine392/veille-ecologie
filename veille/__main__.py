@@ -61,9 +61,7 @@ def decider(etat, sujets, dates, reglages, ici):
 
 
 def envoyer(texte):
-    url, jeton = os.environ.get("CLAUDE_URL", ""), os.environ.get("CLAUDE_JETON", "")
-    if not (url and jeton):
-        return "non envoyé : Claude n'est pas encore relié"
+    url, jeton = os.environ["CLAUDE_URL"].strip(), os.environ["CLAUDE_JETON"].strip()
     requete = urllib.request.Request(
         url, data=json.dumps({"text": texte}).encode(), method="POST",
         headers={"Authorization": f"Bearer {jeton}", "Content-Type": "application/json",
@@ -76,7 +74,9 @@ def envoyer(texte):
 
 
 def main():
-    essai = "--essai" in sys.argv  # montre tout, n'envoie rien, ne garde pas les alertes
+    # Un essai montre tout, n'envoie rien et ne note pas les alertes comme déjà dites.
+    # Même chose tant que Claude n'est pas relié.
+    essai = "--essai" in sys.argv or not (os.environ.get("CLAUDE_URL") and os.environ.get("CLAUDE_JETON"))
     reglages, themes = config("reglages"), config("themes")
     comptes, dates = config("comptes")["compte"], config("calendrier")["date"]
     etat = {"elements": [], "alertes": [], "rappels": [], "youtube": {}, "debut": time.time()}
